@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
-import { Maximize2, X, Play } from "lucide-react"
+import { Maximize2, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function VideoPromo() {
@@ -23,7 +23,7 @@ export function VideoPromo() {
   return (
     <div 
       className={cn(
-        "fixed bottom-24 left-6 z-50 transition-all duration-1000 transform",
+        "fixed bottom-32 right-8 z-50 transition-all duration-1000 transform",
         isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
       )}
     >
@@ -31,14 +31,14 @@ export function VideoPromo() {
         {/* Close Button */}
         <button 
           onClick={() => setIsClosed(true)}
-          className="absolute -top-3 -right-3 z-[60] p-1.5 rounded-full bg-black/80 border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-destructive"
+          className="absolute -top-2 -right-2 z-[60] p-1 rounded-full bg-black/80 border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-destructive"
         >
           <X className="w-3 h-3" />
         </button>
 
         <Dialog>
           <DialogTrigger asChild>
-            <div className="relative w-28 h-40 md:w-36 md:h-52 rounded-2xl overflow-hidden border-2 border-primary/40 shadow-2xl cursor-pointer hover:scale-105 transition-transform duration-300 neon-glow">
+            <div className="relative w-20 h-28 md:w-24 md:h-36 rounded-2xl overflow-hidden border-2 border-primary/40 shadow-2xl cursor-pointer hover:scale-105 transition-transform duration-300 neon-glow">
               <video
                 src={videoUrl}
                 autoPlay
@@ -49,15 +49,15 @@ export function VideoPromo() {
               />
               {/* Overlay */}
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors flex items-center justify-center">
-                <div className="p-2 rounded-full bg-primary/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity transform scale-75 group-hover:scale-100">
-                  <Maximize2 className="w-5 h-5 text-white" />
+                <div className="p-1.5 rounded-full bg-primary/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity transform scale-75 group-hover:scale-100">
+                  <Maximize2 className="w-4 h-4 text-white" />
                 </div>
               </div>
               {/* Label */}
-              <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                  <span className="text-[8px] font-headline font-bold uppercase tracking-widest text-white drop-shadow-md">Arena Live</span>
+              <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/80 to-transparent">
+                <div className="flex items-center gap-1">
+                  <div className="w-1 h-1 rounded-full bg-red-500 animate-pulse" />
+                  <span className="text-[7px] font-headline font-bold uppercase tracking-widest text-white drop-shadow-md">Live</span>
                 </div>
               </div>
             </div>
