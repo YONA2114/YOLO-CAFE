@@ -6,6 +6,7 @@ import { SpecViewer } from "@/components/SpecViewer"
 import { Gallery } from "@/components/Gallery"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
+import { VideoPromo } from "@/components/VideoPromo"
 import { Rocket, ExternalLink, Instagram, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -27,6 +28,9 @@ export default function Home() {
       <PricingGrid />
       
       <ContactMap />
+
+      {/* Video Ad/Promo Pop-up */}
+      <VideoPromo />
 
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-white/5 bg-black/40">
