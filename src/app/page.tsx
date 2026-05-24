@@ -1,8 +1,10 @@
+
 'use client';
 
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
+import { Gallery } from "@/components/Gallery"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
 import { Rocket, ExternalLink, Instagram, Users } from "lucide-react"
@@ -20,6 +22,8 @@ export default function Home() {
       <Hero />
       
       <SpecViewer />
+
+      <Gallery />
       
       <PricingGrid />
       

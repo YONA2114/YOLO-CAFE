@@ -12,7 +12,7 @@ export function Gallery() {
     <section className="py-24 px-6 bg-black/40">
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
-          <h2 className="font-headline text-4xl font-bold uppercase tracking-widest mb-2">CAFE <span className="text-primary">LIFE</span></h2>
+          <h2 className="font-headline text-4xl font-bold uppercase tracking-widest mb-2">CAFÉ <span className="text-primary">LIFE</span></h2>
           <div className="h-1 w-20 bg-primary" />
         </div>
 

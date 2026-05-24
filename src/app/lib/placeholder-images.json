@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -14,39 +15,39 @@
     },
     {
       "id": "gallery-1",
-      "description": "Professional Gaming Arena Interior",
-      "imageUrl": "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop",
+      "description": "Nexus YOLO Gaming Scene 1",
+      "imageUrl": "https://cdn.corenexis.com/files/c/6829454720.jpg",
       "imageHint": "gaming cafe"
     },
     {
       "id": "gallery-2",
-      "description": "High Performance RGB Gaming Rig",
-      "imageUrl": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "gaming pc"
+      "description": "Nexus YOLO Gaming Scene 2",
+      "imageUrl": "https://cdn.corenexis.com/files/c/8927612720.jpg",
+      "imageHint": "gaming setup"
     },
     {
       "id": "gallery-3",
-      "description": "Premium Console Gaming Lounge",
-      "imageUrl": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "ps5 lounge"
-    },
-    {
-      "id": "gallery-4",
-      "description": "Competitive Gaming Atmosphere",
-      "imageUrl": "https://images.unsplash.com/photo-1552824236-0776484ff40b?q=80&w=2070&auto=format&fit=crop",
+      "description": "Nexus YOLO Gaming Scene 3",
+      "imageUrl": "https://cdn.corenexis.com/files/c/2112865720.jpg",
       "imageHint": "esports arena"
     },
     {
+      "id": "gallery-4",
+      "description": "Nexus YOLO Gaming Scene 4",
+      "imageUrl": "https://cdn.corenexis.com/files/c/6219936720.jpg",
+      "imageHint": "gaming pc"
+    },
+    {
       "id": "gallery-5",
-      "description": "RGB Fan Cooling System",
-      "imageUrl": "https://images.unsplash.com/photo-1593305841991-05c297ba326b?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "pc fans"
+      "description": "Nexus YOLO Gaming Scene 5",
+      "imageUrl": "https://cdn.corenexis.com/files/c/9961438720.jpg",
+      "imageHint": "gaming gear"
     },
     {
       "id": "gallery-6",
-      "description": "Gaming Peripherals Close-up",
-      "imageUrl": "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "gaming controller"
+      "description": "Nexus YOLO Gaming Scene 6",
+      "imageUrl": "https://cdn.corenexis.com/files/c/6796379720.jpg",
+      "imageHint": "gaming lounge"
     },
     {
       "id": "ps5-lounge",
