@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import {
-  doc,
   onSnapshot,
   DocumentReference,
   DocumentData,
 } from 'firebase/firestore';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function useDoc<T = DocumentData>(docRef: DocumentReference<T> | null) {
   const [data, setData] = useState<T | null>(null);
@@ -22,7 +23,12 @@ export function useDoc<T = DocumentData>(docRef: DocumentReference<T> | null) {
         setData(snapshot.exists() ? snapshot.data() as T : null);
         setLoading(false);
       },
-      (err) => {
+      async (err: any) => {
+        const permissionError = new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'get',
+        });
+        errorEmitter.emit('permission-error', permissionError);
         setError(err);
         setLoading(false);
       }

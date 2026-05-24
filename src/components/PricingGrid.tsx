@@ -2,29 +2,41 @@
 
 import { Button } from "@/components/ui/button"
 import { Check, Zap, Trash2 } from "lucide-react"
-import { useFirestore, useCollection, useUser } from "@/firebase"
+import { useFirestore, useCollection, useUser, useMemoFirebase } from "@/firebase"
 import { collection, query, orderBy, deleteDoc, doc } from "firebase/firestore"
 import { useToast } from "@/hooks/use-toast"
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function PricingGrid() {
   const db = useFirestore()
   const { profile } = useUser()
   const { toast } = useToast()
   
-  const plansQuery = query(collection(db, 'pricing_plans'), orderBy('createdAt', 'asc'))
+  const plansQuery = useMemoFirebase(() => {
+    if (!db) return null;
+    return query(collection(db, 'pricing_plans'), orderBy('createdAt', 'asc'));
+  }, [db]);
+
   const { data: dbPlans } = useCollection(plansQuery)
 
   const handleClaimPlan = () => {
     window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
   }
 
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, 'pricing_plans', id))
-      toast({ title: "Plan Removed" })
-    } catch (e) {
-      toast({ variant: "destructive", title: "Error deleting plan" })
-    }
+  const handleDelete = (id: string) => {
+    const docRef = doc(db, 'pricing_plans', id);
+    deleteDoc(docRef)
+      .then(() => {
+        toast({ title: "Plan Removed" });
+      })
+      .catch(async (err) => {
+        const permissionError = new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'delete',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+      });
   }
 
   const staticPlans = [

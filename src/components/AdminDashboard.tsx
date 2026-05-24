@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import { useFirestore } from '@/firebase';
-import { collection, addDoc, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Plus, Trash2, Edit3, Save, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function AdminDashboard() {
   const db = useFirestore();
@@ -19,33 +21,51 @@ export function AdminDashboard() {
   const [newTournament, setNewTournament] = useState({ name: '', game: '', pool: '', date: '' });
   const [newPlan, setNewPlan] = useState({ name: '', price: '', period: '' });
 
-  const handleAddTournament = async () => {
-    try {
-      await addDoc(collection(db, 'tournaments'), {
-        ...newTournament,
-        createdAt: new Date()
+  const handleAddTournament = () => {
+    const colRef = collection(db, 'tournaments');
+    const data = {
+      ...newTournament,
+      createdAt: serverTimestamp()
+    };
+
+    addDoc(colRef, data)
+      .then(() => {
+        toast({ title: "Tournament Added", description: "Live events list updated." });
+        setNewTournament({ name: '', game: '', pool: '', date: '' });
+        setIsAdding(false);
+      })
+      .catch(async (err) => {
+        const permissionError = new FirestorePermissionError({
+          path: colRef.path,
+          operation: 'create',
+          requestResourceData: data,
+        });
+        errorEmitter.emit('permission-error', permissionError);
       });
-      toast({ title: "Tournament Added", description: "Live events list updated." });
-      setNewTournament({ name: '', game: '', pool: '', date: '' });
-      setIsAdding(false);
-    } catch (e) {
-      toast({ variant: "destructive", title: "Error", description: "Failed to add tournament." });
-    }
   };
 
-  const handleAddPlan = async () => {
-    try {
-      await addDoc(collection(db, 'pricing_plans'), {
-        ...newPlan,
-        features: [],
-        createdAt: new Date()
+  const handleAddPlan = () => {
+    const colRef = collection(db, 'pricing_plans');
+    const data = {
+      ...newPlan,
+      features: [],
+      createdAt: serverTimestamp()
+    };
+
+    addDoc(colRef, data)
+      .then(() => {
+        toast({ title: "Plan Added", description: "Pricing grid updated." });
+        setNewPlan({ name: '', price: '', period: '' });
+        setIsAdding(false);
+      })
+      .catch(async (err) => {
+        const permissionError = new FirestorePermissionError({
+          path: colRef.path,
+          operation: 'create',
+          requestResourceData: data,
+        });
+        errorEmitter.emit('permission-error', permissionError);
       });
-      toast({ title: "Plan Added", description: "Pricing grid updated." });
-      setNewPlan({ name: '', price: '', period: '' });
-      setIsAdding(false);
-    } catch (e) {
-      toast({ variant: "destructive", title: "Error", description: "Failed to add plan." });
-    }
   };
 
   return (

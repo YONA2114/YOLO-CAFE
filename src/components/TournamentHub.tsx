@@ -3,15 +3,21 @@
 import { Button } from "@/components/ui/button"
 import { Trophy, Trash2 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
-import { useFirestore, useCollection, useUser } from "@/firebase"
+import { useFirestore, useCollection, useUser, useMemoFirebase } from "@/firebase"
 import { collection, query, orderBy, deleteDoc, doc } from "firebase/firestore"
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export function TournamentHub() {
   const { toast } = useToast()
   const db = useFirestore()
   const { profile } = useUser()
   
-  const tourneyQuery = query(collection(db, 'tournaments'), orderBy('createdAt', 'desc'))
+  const tourneyQuery = useMemoFirebase(() => {
+    if (!db) return null;
+    return query(collection(db, 'tournaments'), orderBy('createdAt', 'desc'));
+  }, [db]);
+
   const { data: tournaments, loading } = useCollection(tourneyQuery)
 
   const handleRegister = (tournamentName: string) => {
@@ -21,13 +27,19 @@ export function TournamentHub() {
     })
   }
 
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, 'tournaments', id))
-      toast({ title: "Tournament Removed" })
-    } catch (e) {
-      toast({ variant: "destructive", title: "Error deleting event" })
-    }
+  const handleDelete = (id: string) => {
+    const docRef = doc(db, 'tournaments', id);
+    deleteDoc(docRef)
+      .then(() => {
+        toast({ title: "Tournament Removed" });
+      })
+      .catch(async (err) => {
+        const permissionError = new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'delete',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+      });
   }
 
   const fallbackTournaments = [
