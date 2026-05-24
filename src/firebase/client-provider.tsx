@@ -11,6 +11,7 @@ export const FirebaseClientProvider = ({ children }: { children: React.ReactNode
 
   useEffect(() => {
     try {
+      // Initialize without Auth to avoid API key errors if not configured
       const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
       const db = getFirestore(app);
       setFirebase({ app, db });
@@ -19,7 +20,11 @@ export const FirebaseClientProvider = ({ children }: { children: React.ReactNode
     }
   }, []);
 
-  if (!firebase) return null;
+  if (!firebase) return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-primary"></div>
+    </div>
+  );
 
   return (
     <FirebaseProvider app={firebase.app} db={firebase.db}>

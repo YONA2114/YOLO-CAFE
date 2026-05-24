@@ -2,55 +2,62 @@
 
 import { Button } from "@/components/ui/button"
 import { Check, Zap } from "lucide-react"
-import { useFirestore, useCollection, useMemoFirebase } from "@/firebase"
-import { collection, query, orderBy } from "firebase/firestore"
 
 export function PricingGrid() {
-  const db = useFirestore()
-  
-  const plansQuery = useMemoFirebase(() => {
-    if (!db) return null;
-    return query(collection(db, 'pricing_plans'), orderBy('createdAt', 'asc'));
-  }, [db]);
-
-  const { data: dbPlans } = useCollection(plansQuery)
-
   const handleClaimPlan = () => {
     window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
   }
 
-  const staticPlans = [
+  const plans = [
     {
       name: "Gaming PC | 3 Hour Pass",
       price: "₹200",
       period: "/ 3 hours",
-      features: ["Valid for 1 individual", "Access to 1 gaming PC", "360Hz AOC Monitor"],
+      features: [
+        "Valid for 1 individual",
+        "Access to 1 gaming PC",
+        "360Hz AOC Monitor",
+        "High-performance hardware"
+      ],
       highlight: false
     },
     {
       name: "Gaming PC | 6 Hour Pass",
       price: "₹380",
       period: "/ 6 hours",
-      features: ["Valid for 1 individual", "Access to 1 gaming PC", "Best for long sessions"],
+      features: [
+        "Valid for 1 individual",
+        "Access to 1 gaming PC",
+        "Best for long sessions",
+        "Pro peripherals included"
+      ],
       highlight: false
     },
     {
       name: "Full Day PC Pass",
       price: "₹600",
       period: "/ Full Day",
-      features: ["Valid for 1 individual", "Access to 1 gaming PC", "Unlimited time session"],
+      features: [
+        "Valid for 1 individual",
+        "Access to 1 gaming PC",
+        "Unlimited time session",
+        "Ultimate value plan"
+      ],
       highlight: true
     },
     {
       name: "PS5 | 4 Controller",
       price: "₹250",
       period: "/ hour",
-      features: ["Valid for 4 Individuals only", "Access to 4 controllers", "4K 120Hz display"],
+      features: [
+        "Valid for 4 Individuals only",
+        "Access to 4 controllers",
+        "4K 120Hz luxury display",
+        "Premium couch seating"
+      ],
       highlight: false
     }
   ]
-
-  const displayPlans = dbPlans.length > 0 ? dbPlans : staticPlans;
 
   return (
     <section id="pricing" className="py-24 px-6 relative overflow-hidden">
@@ -63,7 +70,7 @@ export function PricingGrid() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {displayPlans.map((plan: any, i) => (
+          {plans.map((plan, i) => (
             <div 
               key={i} 
               className={`relative p-6 rounded-3xl border transition-all duration-500 flex flex-col ${
@@ -88,7 +95,7 @@ export function PricingGrid() {
               </div>
 
               <div className="space-y-3 mb-8 flex-1">
-                {(plan.features || []).map((feature: string, j: number) => (
+                {plan.features.map((feature, j) => (
                   <div key={j} className="flex items-start gap-2">
                     <div className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
                       <Check className="w-2.5 h-2.5 text-primary" />

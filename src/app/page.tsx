@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
-import { Rocket, ExternalLink, Instagram, Users, Zap } from "lucide-react"
+import { Rocket, ExternalLink, Instagram, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
