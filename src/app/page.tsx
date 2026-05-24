@@ -4,7 +4,6 @@ import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
-import { Gallery } from "@/components/Gallery"
 import { ContactMap } from "@/components/ContactMap"
 import { AdminDashboard } from "@/components/AdminDashboard"
 import { Users, Rocket, ExternalLink, Instagram, Zap } from "lucide-react"
@@ -27,8 +26,6 @@ export default function Home() {
       <SpecViewer />
       
       <PricingGrid />
-      
-      <Gallery />
       
       <ContactMap />
 
