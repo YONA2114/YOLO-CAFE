@@ -1,17 +1,12 @@
 'use client';
 
 import { Button } from "@/components/ui/button"
-import { Check, Zap, Trash2 } from "lucide-react"
-import { useFirestore, useCollection, useUser, useMemoFirebase } from "@/firebase"
-import { collection, query, orderBy, deleteDoc, doc } from "firebase/firestore"
-import { useToast } from "@/hooks/use-toast"
-import { errorEmitter } from '@/firebase/error-emitter';
-import { FirestorePermissionError } from '@/firebase/errors';
+import { Check, Zap } from "lucide-react"
+import { useFirestore, useCollection, useMemoFirebase } from "@/firebase"
+import { collection, query, orderBy } from "firebase/firestore"
 
 export function PricingGrid() {
   const db = useFirestore()
-  const { profile } = useUser()
-  const { toast } = useToast()
   
   const plansQuery = useMemoFirebase(() => {
     if (!db) return null;
@@ -22,21 +17,6 @@ export function PricingGrid() {
 
   const handleClaimPlan = () => {
     window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
-  }
-
-  const handleDelete = (id: string) => {
-    const docRef = doc(db, 'pricing_plans', id);
-    deleteDoc(docRef)
-      .then(() => {
-        toast({ title: "Plan Removed" });
-      })
-      .catch(async (err) => {
-        const permissionError = new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'delete',
-        });
-        errorEmitter.emit('permission-error', permissionError);
-      });
   }
 
   const staticPlans = [
@@ -92,11 +72,6 @@ export function PricingGrid() {
                   : 'glassmorphism border-white/5 hover:border-primary/20'
               }`}
             >
-              {profile?.role === 'admin' && plan.id && (
-                <button onClick={() => handleDelete(plan.id)} className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-destructive transition-colors">
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
               {plan.highlight && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full flex items-center gap-2">
                   <Zap className="w-3 h-3 text-white fill-current" />

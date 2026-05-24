@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Menu, X, UserCircle, Zap } from "lucide-react"
+import { Menu, X, Zap } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 
@@ -58,11 +58,6 @@ export function Navigation() {
             </Link>
           ))}
           <div className="flex items-center gap-4 border-l border-white/10 pl-8">
-            <Link href="/login">
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
-                <UserCircle className="w-5 h-5" />
-              </Button>
-            </Link>
             <Button 
               onClick={handleBook}
               className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest text-xs uppercase neon-glow"
@@ -95,9 +90,6 @@ export function Navigation() {
                 {link.name}
               </Link>
             ))}
-            <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="outline" className="w-full uppercase tracking-widest">Login</Button>
-            </Link>
             <Button 
               onClick={handleBook}
               className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest w-full"

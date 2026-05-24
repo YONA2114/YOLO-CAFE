@@ -5,15 +5,12 @@ import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
-import { AdminDashboard } from "@/components/AdminDashboard"
-import { Users, Rocket, ExternalLink, Instagram, Zap } from "lucide-react"
+import { Rocket, ExternalLink, Instagram, Zap, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { useUser } from "@/firebase";
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
-  const { profile } = useUser();
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -21,8 +18,6 @@ export default function Home() {
       
       <Hero />
       
-      {profile?.role === 'admin' && <AdminDashboard />}
-
       <SpecViewer />
       
       <PricingGrid />
