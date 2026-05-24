@@ -1,15 +1,17 @@
+
 "use client"
 
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 const IMAGES = [
-  PlaceHolderImages.find(img => img.id === "cafe-interior-1"),
-  PlaceHolderImages.find(img => img.id === "cafe-interior-2"),
-  PlaceHolderImages.find(img => img.id === "rig-360hz"),
-  PlaceHolderImages.find(img => img.id === "ps5-lounge"),
-  PlaceHolderImages.find(img => img.id === "hero-bg"),
-]
+  PlaceHolderImages.find(img => img.id === "gallery-1"),
+  PlaceHolderImages.find(img => img.id === "gallery-2"),
+  PlaceHolderImages.find(img => img.id === "gallery-3"),
+  PlaceHolderImages.find(img => img.id === "gallery-4"),
+  PlaceHolderImages.find(img => img.id === "gallery-5"),
+  PlaceHolderImages.find(img => img.id === "gallery-6"),
+].filter(Boolean)
 
 export function Gallery() {
   return (

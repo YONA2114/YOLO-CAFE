@@ -14,10 +14,40 @@
       "imageHint": "gaming setup"
     },
     {
-      "id": "rig-360hz",
-      "description": "Close up of high-end gaming PC with RGB",
+      "id": "gallery-1",
+      "description": "Professional Gaming Arena Interior",
+      "imageUrl": "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "gaming cafe"
+    },
+    {
+      "id": "gallery-2",
+      "description": "High Performance RGB Gaming Rig",
       "imageUrl": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "gaming rig"
+      "imageHint": "gaming pc"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Premium Console Gaming Lounge",
+      "imageUrl": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "ps5 lounge"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Competitive Gaming Atmosphere",
+      "imageUrl": "https://images.unsplash.com/photo-1552824236-0776484ff40b?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "esports arena"
+    },
+    {
+      "id": "gallery-5",
+      "description": "RGB Fan Cooling System",
+      "imageUrl": "https://images.unsplash.com/photo-1593305841991-05c297ba326b?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "pc fans"
+    },
+    {
+      "id": "gallery-6",
+      "description": "Gaming Peripherals Close-up",
+      "imageUrl": "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "gaming controller"
     },
     {
       "id": "ps5-lounge",
@@ -26,16 +56,10 @@
       "imageHint": "ps5 lounge"
     },
     {
-      "id": "cafe-interior-1",
-      "description": "Neon lit gaming cafe interior",
-      "imageUrl": "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "gaming cafe"
-    },
-    {
-      "id": "cafe-interior-2",
-      "description": "Gamers in a competitive setting",
-      "imageUrl": "https://images.unsplash.com/photo-1552824236-0776484ff40b?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "competitive gaming"
+      "id": "rig-360hz",
+      "description": "Close up of high-end gaming PC with RGB",
+      "imageUrl": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "gaming rig"
     }
   ]
 }
