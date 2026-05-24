@@ -1,11 +1,10 @@
-
 {
   "placeholderImages": [
     {
-      "id": "cafe-logo",
-      "description": "YOLO Esports Cafe Brand Logo",
-      "imageUrl": "https://picsum.photos/seed/yolo-logo/400/400",
-      "imageHint": "brand logo"
+      "id": "brand-logo",
+      "description": "Nexus YOLO Official Logo",
+      "imageUrl": "https://cdn.corenexis.com/files/c/7272683720.jpg",
+      "imageHint": "nexus yolo logo"
     },
     {
       "id": "hero-bg",

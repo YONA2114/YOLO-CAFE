@@ -5,12 +5,15 @@ import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
-import { Rocket, ExternalLink, Instagram, Zap, Users } from "lucide-react"
+import { Rocket, ExternalLink, Instagram, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import Image from "next/image"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
+  const brandLogo = PlaceHolderImages.find(img => img.id === "brand-logo");
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -29,8 +32,16 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-3">
-              <div className="p-1.5 rounded-md bg-primary/20 text-primary">
-                <Zap className="w-6 h-6 fill-current" />
+              <div className="relative w-10 h-10 overflow-hidden rounded-lg">
+                {brandLogo && (
+                  <Image 
+                    src={brandLogo.imageUrl} 
+                    alt={brandLogo.description} 
+                    fill 
+                    className="object-cover"
+                    data-ai-hint={brandLogo.imageHint}
+                  />
+                )}
               </div>
               <span className="font-headline font-bold text-lg tracking-tighter uppercase">NEXUS <span className="text-secondary">YOLO</span></span>
             </div>
