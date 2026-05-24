@@ -7,14 +7,24 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Search, Trophy, Users, Loader2, Sparkles } from "lucide-react"
 import { aiBattleScout, type AiBattleScoutOutput } from "@/ai/flows/ai-battle-scout"
+import { useToast } from "@/hooks/use-toast"
 
 export function AIBattleScout() {
   const [loading, setLoading] = useState(false)
   const [genres, setGenres] = useState("")
   const [results, setResults] = useState<AiBattleScoutOutput | null>(null)
+  const { toast } = useToast()
 
   const handleScout = async () => {
-    if (!genres) return
+    if (!genres) {
+      toast({
+        variant: "destructive",
+        title: "Input Required",
+        description: "Please enter at least one gaming genre to initiate the scout.",
+      })
+      return
+    }
+    
     setLoading(true)
     try {
       const data = await aiBattleScout({
@@ -22,11 +32,26 @@ export function AIBattleScout() {
         skillLevel: "Advanced"
       })
       setResults(data)
-    } catch (error) {
-      console.error(error)
+      toast({
+        title: "Scout Complete",
+        description: "Tactical intel has been updated with relevant squads and brackets.",
+      })
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Neural Error",
+        description: error.message || "The scouting engine failed to compute results.",
+      })
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleRegister = (name: string) => {
+    toast({
+      title: "Tactical Request Sent",
+      description: `Inquiry for ${name} has been broadcasted to team leads.`,
+    })
   }
 
   return (
@@ -70,7 +95,17 @@ export function AIBattleScout() {
                     <Badge variant="outline" className="border-secondary text-secondary">{squad.game}</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mb-4">{squad.description}</p>
-                  <div className="text-[10px] uppercase font-headline tracking-widest opacity-60">Req. Skill: {squad.requiredSkillLevel}</div>
+                  <div className="flex items-center justify-between">
+                    <div className="text-[10px] uppercase font-headline tracking-widest opacity-60">Req. Skill: {squad.requiredSkillLevel}</div>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="text-xs text-secondary p-0 h-auto uppercase tracking-tighter"
+                      onClick={() => handleRegister(squad.name)}
+                    >
+                      Apply →
+                    </Button>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -87,7 +122,13 @@ export function AIBattleScout() {
                     <Badge className="bg-primary text-white">{tourney.prizePool}</Badge>
                   </div>
                   <div className="text-sm text-muted-foreground mb-4">{tourney.game} • {tourney.date}</div>
-                  <Button variant="link" className="p-0 text-primary hover:text-primary/80 h-auto font-headline text-xs uppercase tracking-widest">Register Now →</Button>
+                  <Button 
+                    variant="link" 
+                    className="p-0 text-primary hover:text-primary/80 h-auto font-headline text-xs uppercase tracking-widest"
+                    onClick={() => handleRegister(tourney.name)}
+                  >
+                    Register Now →
+                  </Button>
                 </Card>
               ))}
             </div>

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Check, Zap } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
 
 const PLANS = [
   {
@@ -28,6 +29,15 @@ const PLANS = [
 ]
 
 export function PricingGrid() {
+  const { toast } = useToast()
+
+  const handleClaimPlan = (planName: string) => {
+    toast({
+      title: "Plan Selected",
+      description: `${planName} slot request sent to the Nexus concierge.`,
+    })
+  }
+
   return (
     <section id="pricing" className="py-24 px-6 relative overflow-hidden">
       {/* Background Gradient */}
@@ -75,7 +85,9 @@ export function PricingGrid() {
                 ))}
               </div>
 
-              <Button className={`w-full h-12 rounded-xl font-headline uppercase tracking-widest text-xs transition-all duration-300 ${
+              <Button 
+                onClick={() => handleClaimPlan(plan.name)}
+                className={`w-full h-12 rounded-xl font-headline uppercase tracking-widest text-xs transition-all duration-300 ${
                 plan.highlight 
                   ? 'bg-primary hover:bg-primary/90 text-white' 
                   : 'bg-white/5 hover:bg-white/10 text-white'

@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import './globals.css';
+import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
   title: 'Nexus YOLO | Navi Mumbai Ultimate 360Hz Gaming Arena',
@@ -20,6 +21,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased selection:bg-primary selection:text-white">
         {children}
+        <Toaster />
       </body>
     </html>
   );

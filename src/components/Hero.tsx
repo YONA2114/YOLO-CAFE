@@ -4,9 +4,25 @@ import { Button } from "@/components/ui/button"
 import { ChevronDown, Play, Zap } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
+import { useToast } from "@/hooks/use-toast"
 
 export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg")
+  const { toast } = useToast()
+
+  const handleBook = () => {
+    toast({
+      title: "Tactical Booking",
+      description: "Directing you to the Seawoods Arena reservation portal.",
+    })
+  }
+
+  const handleExplore = () => {
+    const arena = document.getElementById('arena')
+    if (arena) {
+      arena.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -57,11 +73,20 @@ export function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <Button size="lg" className="h-16 px-10 bg-primary hover:bg-primary/90 text-white rounded-full font-headline tracking-widest text-sm uppercase neon-glow group">
+          <Button 
+            size="lg" 
+            onClick={handleBook}
+            className="h-16 px-10 bg-primary hover:bg-primary/90 text-white rounded-full font-headline tracking-widest text-sm uppercase neon-glow group"
+          >
             Book Your Setup
             <Play className="w-4 h-4 ml-2 fill-current transition-transform group-hover:scale-110" />
           </Button>
-          <Button variant="outline" size="lg" className="h-16 px-10 border-white/20 hover:bg-white/5 rounded-full font-headline tracking-widest text-sm uppercase glassmorphism">
+          <Button 
+            variant="outline" 
+            size="lg" 
+            onClick={handleExplore}
+            className="h-16 px-10 border-white/20 hover:bg-white/5 rounded-full font-headline tracking-widest text-sm uppercase glassmorphism"
+          >
             Explore Arena
           </Button>
         </div>

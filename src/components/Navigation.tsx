@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button"
 import { Gamepad2, Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/hooks/use-toast"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { toast } = useToast()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,6 +19,14 @@ export function Navigation() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const handleBook = () => {
+    toast({
+      title: "Booking Hub",
+      description: "Establishing neural link to reservation system...",
+    })
+    setMobileMenuOpen(false)
+  }
 
   const navLinks = [
     { name: "Arena", href: "#arena" },
@@ -54,14 +64,17 @@ export function Navigation() {
               {link.name}
             </Link>
           ))}
-          <Button className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest text-xs uppercase neon-glow">
+          <Button 
+            onClick={handleBook}
+            className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest text-xs uppercase neon-glow"
+          >
             Book Setup
           </Button>
         </div>
 
         {/* Mobile Toggle */}
         <button 
-          className="md:hidden p-2"
+          className="md:hidden p-2 text-white"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -76,13 +89,16 @@ export function Navigation() {
               <Link 
                 key={link.name} 
                 href={link.href}
-                className="font-headline font-medium text-lg uppercase tracking-widest"
+                className="font-headline font-medium text-lg uppercase tracking-widest text-white"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
-            <Button className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest w-full">
+            <Button 
+              onClick={handleBook}
+              className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest w-full"
+            >
               Book Setup
             </Button>
           </div>
