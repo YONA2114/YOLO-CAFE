@@ -8,7 +8,7 @@ import Image from "next/image"
 const RIGS = [
   {
     title: "Elite 360Hz Rigs",
-    specs: "RTX 4090 | Core i9 | 360Hz BenQ",
+    specs: "RTX 4060 | AMD Ryzen 5 7600X | 360Hz BenQ",
     icon: <Monitor className="w-6 h-6" />,
     color: "primary",
     image: PlaceHolderImages.find(img => img.id === "rig-360hz")?.imageUrl
