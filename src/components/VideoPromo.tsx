@@ -9,8 +9,8 @@ export function VideoPromo() {
   const [isVisible, setIsVisible] = useState(false)
   const [isClosed, setIsClosed] = useState(false)
   
-  // Video URL - using a placeholder that represents the arena feel
-  const videoUrl = "https://cdn.corenexis.com/files/c/placeholder-reel-1.mp4"
+  // High-energy arena video from Instagram CDN
+  const videoUrl = "https://scontent-cph2-1.cdninstagram.com/o1/v/t2/f2/m367/AQORbcVNIpd4De7xNhmnmx4JQAe3CayXgsIUofHkeytZhfVqW2vl-CYvmsNCMlZTyRRlyGqe2fw2T0x_v4qSxIBnzwAqZockgbl51mg.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-cph2-1.cdninstagram.com&_nc_ohc=W3RhbFelrLMQ7kNvwHlIq_0&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjA3NTMxNzQ4NjMwNjMxNCwiYXNzZXRfYWdlX2RheXMiOjQyNCwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjIzLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=f1d3a05df6b684da&_nc_vs=HBksFQIYQGlnX2VwaGVtZXJhbC8xOTQxODlENjdDMUJGNzFBRjg0RkIyRkRFRDY5NEI5M192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYR2lnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8xMzM4NTM5NTc3NDc5Mjc3XzI2NTAzODUzMzI0MzA3NTM0NTMubXA0FQICyAESACgAGAAbAogHdXNlX29pbAExEnByb2dyZXNzaXZlX3JlY2lwZQExFQAAJpSQipmw368HFQIoAkMzLBdAN5DlYEGJNxgSZGFzaF9iYXNlbGluZV8xX3YxEQB1_gdl5p0BAA&_nc_gid=IxNeeA13Zn6Ap1nYGry4fg&_nc_zt=28&_nc_ss=7a3ba&oh=00_Af5dmMbEgfni2h8NkjTsxlTCehNJbupOvz-dyaW-ubJq2w&oe=6A18781D"
 
   useEffect(() => {
     // Show after a short delay for better UX
