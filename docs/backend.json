@@ -1,19 +1,5 @@
-
 {
   "entities": {
-    "Tournament": {
-      "title": "Tournament",
-      "description": "A competitive esports event scheduled at the cafe.",
-      "type": "object",
-      "properties": {
-        "name": { "type": "string" },
-        "game": { "type": "string" },
-        "prizePool": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
-        "status": { "type": "string", "enum": ["upcoming", "live", "completed"] }
-      },
-      "required": ["name", "game", "date"]
-    },
     "PricingPlan": {
       "title": "Pricing Plan",
       "description": "A gaming session package offered to customers.",
@@ -42,10 +28,6 @@
     "providers": ["google.com"]
   },
   "firestore": {
-    "/tournaments/{tournamentId}": {
-      "schema": "#/backend/entities/Tournament",
-      "description": "Collection of scheduled gaming events."
-    },
     "/pricing_plans/{planId}": {
       "schema": "#/backend/entities/PricingPlan",
       "description": "Available session packages."

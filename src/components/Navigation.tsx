@@ -25,7 +25,6 @@ export function Navigation() {
 
   const navLinks = [
     { name: "Arena", href: "#arena" },
-    { name: "Tournaments", href: "#tournaments" },
     { name: "Pricing", href: "#pricing" },
     { name: "Location", href: "#contact" },
   ]

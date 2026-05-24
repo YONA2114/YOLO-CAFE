@@ -6,7 +6,6 @@ import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
 import { Gallery } from "@/components/Gallery"
 import { ContactMap } from "@/components/ContactMap"
-import { TournamentHub } from "@/components/TournamentHub"
 import { AdminDashboard } from "@/components/AdminDashboard"
 import { Users, Rocket, ExternalLink, Instagram, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -27,8 +26,6 @@ export default function Home() {
 
       <SpecViewer />
       
-      <TournamentHub />
-
       <PricingGrid />
       
       <Gallery />
