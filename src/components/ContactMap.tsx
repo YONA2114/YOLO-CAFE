@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Phone, MessageCircle, Instagram, Mail, ExternalLink } from "lucide-react"
 
 export function ContactMap() {
-  const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=YOLO+Esports+Cafe+Seawoods+Navi+Mumbai";
+  const googleMapsUrl = "https://maps.app.goo.gl/niaQH21oPSAEjxjcA";
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
 
   const handleGetDirections = () => {
