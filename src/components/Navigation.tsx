@@ -1,14 +1,18 @@
+
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Gamepad2, Menu, X } from "lucide-react"
+import { Menu, X, UserCircle } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const logo = PlaceHolderImages.find(img => img.id === "cafe-logo")
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,11 +43,16 @@ export function Navigation() {
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="p-2 rounded-lg bg-primary/20 border border-primary/40 group-hover:neon-glow transition-all duration-300">
-            <Gamepad2 className="w-6 h-6 text-primary" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-primary/40 group-hover:neon-glow transition-all duration-300">
+            <Image 
+              src={logo?.imageUrl || ""} 
+              alt="YOLO Logo" 
+              fill 
+              className="object-cover"
+            />
           </div>
-          <span className="font-headline font-bold text-xl tracking-tighter neon-text">
+          <span className="font-headline font-bold text-xl tracking-tighter neon-text uppercase">
             NEXUS <span className="text-secondary">YOLO</span>
           </span>
         </Link>
@@ -59,12 +68,19 @@ export function Navigation() {
               {link.name}
             </Link>
           ))}
-          <Button 
-            onClick={handleBook}
-            className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest text-xs uppercase neon-glow"
-          >
-            Book Setup
-          </Button>
+          <div className="flex items-center gap-4 border-l border-white/10 pl-8">
+            <Link href="/login">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
+                <UserCircle className="w-5 h-5" />
+              </Button>
+            </Link>
+            <Button 
+              onClick={handleBook}
+              className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest text-xs uppercase neon-glow"
+            >
+              Book Setup
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Toggle */}
@@ -90,6 +106,9 @@ export function Navigation() {
                 {link.name}
               </Link>
             ))}
+            <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+              <Button variant="outline" className="w-full uppercase tracking-widest">Login</Button>
+            </Link>
             <Button 
               onClick={handleBook}
               className="bg-primary hover:bg-primary/80 text-white font-headline tracking-widest w-full"

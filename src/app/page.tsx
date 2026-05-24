@@ -1,3 +1,4 @@
+
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
@@ -6,12 +7,15 @@ import { PricingGrid } from "@/components/PricingGrid"
 import { Gallery } from "@/components/Gallery"
 import { ContactMap } from "@/components/ContactMap"
 import { TournamentHub } from "@/components/TournamentHub"
-import { Gamepad2, Users, Rocket, ExternalLink, Instagram } from "lucide-react"
+import { Users, Rocket, ExternalLink, Instagram } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import Image from "next/image"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
+  const logo = PlaceHolderImages.find(img => img.id === "cafe-logo");
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -35,9 +39,14 @@ export default function Home() {
       <footer className="py-12 px-6 border-t border-white/5 bg-black/40">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col items-center md:items-start gap-4">
-            <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-primary/20">
-                <Gamepad2 className="w-5 h-5 text-primary" />
+            <div className="flex items-center gap-3">
+              <div className="relative w-8 h-8 rounded-md overflow-hidden bg-primary/20">
+                <Image 
+                  src={logo?.imageUrl || ""} 
+                  alt="YOLO Logo" 
+                  fill 
+                  className="object-cover"
+                />
               </div>
               <span className="font-headline font-bold text-lg tracking-tighter uppercase">NEXUS <span className="text-secondary">YOLO</span></span>
             </div>

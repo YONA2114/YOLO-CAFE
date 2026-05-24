@@ -1,5 +1,12 @@
+
 {
   "placeholderImages": [
+    {
+      "id": "cafe-logo",
+      "description": "YOLO Esports Cafe Brand Logo",
+      "imageUrl": "https://picsum.photos/seed/yolo-logo/400/400",
+      "imageHint": "brand logo"
+    },
     {
       "id": "hero-bg",
       "description": "Futuristic gaming setup with RGB lighting",
@@ -17,12 +24,6 @@
       "description": "Premium console gaming lounge",
       "imageUrl": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop",
       "imageHint": "ps5 lounge"
-    },
-    {
-      "id": "valorant-card",
-      "description": "Valorant gameplay action",
-      "imageUrl": "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "valorant game"
     },
     {
       "id": "cafe-interior-1",

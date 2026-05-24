@@ -1,0 +1,58 @@
+
+{
+  "entities": {
+    "Tournament": {
+      "title": "Tournament",
+      "description": "A competitive esports event scheduled at the cafe.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "game": { "type": "string" },
+        "prizePool": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed"] }
+      },
+      "required": ["name", "game", "date"]
+    },
+    "PricingPlan": {
+      "title": "Pricing Plan",
+      "description": "A gaming session package offered to customers.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "string" },
+        "period": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "isPopular": { "type": "boolean" }
+      },
+      "required": ["name", "price", "period"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a registered customer or admin.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["customer", "admin"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/tournaments/{tournamentId}": {
+      "schema": "#/backend/entities/Tournament",
+      "description": "Collection of scheduled gaming events."
+    },
+    "/pricing_plans/{planId}": {
+      "schema": "#/backend/entities/PricingPlan",
+      "description": "Available session packages."
+    },
+    "/users/{userId}": {
+      "schema": "#/backend/entities/UserProfile",
+      "description": "User account details and roles."
+    }
+  }
+}
