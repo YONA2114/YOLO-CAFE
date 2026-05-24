@@ -5,9 +5,14 @@ import { MapPin, Phone, MessageCircle, Instagram, Clock, Mail, ExternalLink } fr
 
 export function ContactMap() {
   const googleMapsUrl = "https://maps.app.goo.gl/DuGysx5C9LhVv76b9";
+  const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
 
   const handleGetDirections = () => {
     window.open(googleMapsUrl, "_blank");
+  };
+
+  const handleInstagramClick = () => {
+    window.open(instagramUrl, "_blank");
   };
 
   return (
@@ -58,7 +63,7 @@ export function ContactMap() {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl glassmorphism border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer" onClick={() => window.open("https://instagram.com/yoloesportscafe", "_blank")}>
+              <div className="p-6 rounded-2xl glassmorphism border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer" onClick={handleInstagramClick}>
                 <Instagram className="w-8 h-8 text-white mb-4" />
                 <h4 className="font-headline font-bold uppercase tracking-widest text-sm mb-2">Social Feed</h4>
                 <p className="text-muted-foreground text-sm">@yoloesportscafe</p>

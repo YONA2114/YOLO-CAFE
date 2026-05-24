@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
 export default function Home() {
+  const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
+
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
       <Navigation />
@@ -45,7 +47,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-8">
-            <a href="#" className="text-muted-foreground hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
+            <a href={instagramUrl} target="_blank" className="text-muted-foreground hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
             <a href="#" className="text-muted-foreground hover:text-white transition-colors"><ExternalLink className="w-5 h-5" /></a>
             <a href="#" className="text-muted-foreground hover:text-white transition-colors"><Users className="w-5 h-5" /></a>
           </div>
