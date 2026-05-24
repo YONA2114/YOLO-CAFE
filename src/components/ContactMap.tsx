@@ -1,10 +1,10 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { MapPin, Phone, MessageCircle, Instagram, Clock, Mail, ExternalLink } from "lucide-react"
+import { MapPin, Phone, MessageCircle, Instagram, Mail, ExternalLink } from "lucide-react"
 
 export function ContactMap() {
-  const googleMapsUrl = "https://maps.app.goo.gl/DuGysx5C9LhVv76b9";
+  const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=YOLO+Esports+Cafe+Seawoods+Navi+Mumbai";
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
 
   const handleGetDirections = () => {
@@ -79,7 +79,7 @@ export function ContactMap() {
 
           <div className="h-[600px] w-full rounded-3xl overflow-hidden border border-white/10 relative group">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.333877074404!2d73.0185!3d19.01!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c18!2sYOLO%20Esports%20Cafe!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.2618991763784!2d73.01633517596007!3d19.008119782181613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c393716e255f%3A0x67303f8f10640097!2sYOLO%20Esports%20Cafe!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
               width="100%" 
               height="100%" 
               style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)' }} 
