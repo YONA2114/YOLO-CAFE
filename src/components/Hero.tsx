@@ -32,7 +32,10 @@ export function Hero() {
   }, [])
 
   const handleBook = () => {
-    window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
+    const pricingSection = document.getElementById('pricing')
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   const handleExplore = () => {
@@ -110,7 +113,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll Indicator - Moved further down */}
+      {/* Scroll Indicator */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce">
         <div className="flex flex-col items-center gap-2 opacity-50">
           <span className="text-[10px] font-headline tracking-[0.3em] uppercase">Scroll</span>

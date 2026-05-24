@@ -14,6 +14,13 @@ import Image from "next/image"
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
   const logoUrl = "https://cdn.corenexis.com/files/c/7272683720.jpg";
+  const phone = "918169913338";
+
+  const handleWhatsAppGeneral = () => {
+    const text = "Hi Nexus YOLO! I am interested in booking a gaming session. Please provide me with more information.";
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, "_blank");
+  };
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -64,17 +71,14 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Floating CTA */}
+      {/* Floating WhatsApp CTA */}
       <div className="fixed bottom-8 right-8 z-40 hidden md:block">
-        <a 
-          href="https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets" 
-          target="_blank"
-          rel="noopener noreferrer"
+        <Button 
+          onClick={handleWhatsAppGeneral}
+          className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce"
         >
-          <Button className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce">
-            <Rocket className="w-6 h-6 text-white" />
-          </Button>
-        </a>
+          <Rocket className="w-6 h-6 text-white" />
+        </Button>
       </div>
     </main>
   )

@@ -21,7 +21,10 @@ export function Navigation() {
   }, [])
 
   const handleBook = () => {
-    window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
+    const pricingSection = document.getElementById('pricing')
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: 'smooth' })
+    }
     setMobileMenuOpen(false)
   }
 

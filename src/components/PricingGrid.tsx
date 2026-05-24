@@ -4,8 +4,11 @@ import { Button } from "@/components/ui/button"
 import { Check, Zap } from "lucide-react"
 
 export function PricingGrid() {
-  const handleClaimPlan = () => {
-    window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
+  const handleClaimPlan = (plan: { name: string; price: string }) => {
+    const phone = "918169913338";
+    const text = `Hi Nexus YOLO! I would like to book the "${plan.name}" for ${plan.price}. Please let me know how I can proceed with the payment and availability.`;
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, "_blank");
   }
 
   const plans = [
@@ -106,7 +109,7 @@ export function PricingGrid() {
               </div>
 
               <Button 
-                onClick={handleClaimPlan}
+                onClick={() => handleClaimPlan(plan)}
                 className={`w-full h-10 rounded-xl font-headline uppercase tracking-widest text-[10px] transition-all duration-300 ${
                 plan.highlight 
                   ? 'bg-primary hover:bg-primary/90 text-white' 
