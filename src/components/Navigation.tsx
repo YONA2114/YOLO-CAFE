@@ -6,12 +6,11 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const brandLogo = PlaceHolderImages.find(img => img.id === "brand-logo")
+  const logoUrl = "https://cdn.corenexis.com/files/c/7272683720.jpg";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,15 +41,13 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-10 h-10 overflow-hidden rounded-lg group-hover:neon-glow transition-all duration-300">
-            {brandLogo && (
-              <Image 
-                src={brandLogo.imageUrl} 
-                alt={brandLogo.description} 
-                fill 
-                className="object-cover"
-                data-ai-hint={brandLogo.imageHint}
-              />
-            )}
+            <Image 
+              src={logoUrl} 
+              alt="Nexus YOLO Logo" 
+              fill 
+              className="object-contain"
+              priority
+            />
           </div>
           <span className="font-headline font-bold text-xl tracking-tighter neon-text uppercase">
             NEXUS <span className="text-secondary">YOLO</span>

@@ -5,15 +5,13 @@ import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
-import { Rocket, ExternalLink, Instagram, Users } from "lucide-react"
+import { Rocket, ExternalLink, Instagram, Users, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
 import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
-  const brandLogo = PlaceHolderImages.find(img => img.id === "brand-logo");
+  const logoUrl = "https://cdn.corenexis.com/files/c/7272683720.jpg";
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-white">
@@ -33,15 +31,12 @@ export default function Home() {
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-3">
               <div className="relative w-10 h-10 overflow-hidden rounded-lg">
-                {brandLogo && (
-                  <Image 
-                    src={brandLogo.imageUrl} 
-                    alt={brandLogo.description} 
-                    fill 
-                    className="object-cover"
-                    data-ai-hint={brandLogo.imageHint}
-                  />
-                )}
+                <Image 
+                  src={logoUrl} 
+                  alt="Nexus YOLO Logo" 
+                  fill 
+                  className="object-contain"
+                />
               </div>
               <span className="font-headline font-bold text-lg tracking-tighter uppercase">NEXUS <span className="text-secondary">YOLO</span></span>
             </div>
@@ -64,14 +59,15 @@ export default function Home() {
 
       {/* Floating CTA */}
       <div className="fixed bottom-8 right-8 z-40 hidden md:block">
-        <Link 
+        <a 
           href="https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets" 
           target="_blank"
+          rel="noopener noreferrer"
         >
           <Button className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce">
             <Rocket className="w-6 h-6 text-white" />
           </Button>
-        </Link>
+        </a>
       </div>
     </main>
   )
