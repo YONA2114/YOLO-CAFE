@@ -29,24 +29,31 @@ export function PricingGrid() {
 
   const staticPlans = [
     {
-      name: "Hourly Session",
-      price: "₹150",
-      period: "/ hour",
-      features: ["360Hz Pro Rig", "Any Game Access", "Soft Drink Included", "Standard Peripheral Kit"],
+      name: "Gaming PC | 3 Hour Pass",
+      price: "₹200",
+      period: "/ 3 hours",
+      features: ["Valid for 1 individual", "Access to 1 gaming PC", "360Hz AOC Monitor"],
       highlight: false
     },
     {
-      name: "Night Pass",
+      name: "Gaming PC | 6 Hour Pass",
+      price: "₹380",
+      period: "/ 6 hours",
+      features: ["Valid for 1 individual", "Access to 1 gaming PC", "Best for long sessions"],
+      highlight: false
+    },
+    {
+      name: "Full Day PC Pass",
       price: "₹600",
-      period: "/ 10pm - 8am",
-      features: ["Full Night Access", "Unlimited Rig Swap", "Energy Drink (RedBull)", "Exclusive PS5 Access", "Dedicated Support"],
+      period: "/ Full Day",
+      features: ["Valid for 1 individual", "Access to 1 gaming PC", "Unlimited time session"],
       highlight: true
     },
     {
-      name: "VIP Lounge",
+      name: "PS5 | 4 Controller",
       price: "₹250",
       period: "/ hour",
-      features: ["Private Gaming Booth", "PS5 & PC Dual Setup", "Premium Snacks Menu", "Personal AC Vent"],
+      features: ["Valid for 4 Individuals only", "Access to 4 controllers", "4K 120Hz display"],
       highlight: false
     }
   ]
@@ -63,11 +70,11 @@ export function PricingGrid() {
           <p className="text-muted-foreground max-w-xl mx-auto">Elite gaming shouldn't cost a fortune. Choose your battle plan.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayPlans.map((plan: any, i) => (
             <div 
               key={i} 
-              className={`relative p-8 rounded-3xl border transition-all duration-500 flex flex-col ${
+              className={`relative p-6 rounded-3xl border transition-all duration-500 flex flex-col ${
                 plan.highlight 
                   ? 'glassmorphism border-primary/50 neon-glow scale-105 z-10' 
                   : 'glassmorphism border-white/5 hover:border-primary/20'
@@ -81,32 +88,32 @@ export function PricingGrid() {
               {plan.highlight && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full flex items-center gap-2">
                   <Zap className="w-3 h-3 text-white fill-current" />
-                  <span className="text-[10px] font-headline font-bold uppercase tracking-widest">Most Popular</span>
+                  <span className="text-[10px] font-headline font-bold uppercase tracking-widest">Featured</span>
                 </div>
               )}
 
               <div className="mb-8">
-                <h3 className="font-headline text-2xl font-bold mb-2">{plan.name}</h3>
+                <h3 className="font-headline text-xl font-bold mb-2 leading-tight">{plan.name}</h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-headline font-bold">{plan.price}</span>
-                  <span className="text-muted-foreground text-sm">{plan.period}</span>
+                  <span className="text-3xl font-headline font-bold">{plan.price}</span>
+                  <span className="text-muted-foreground text-xs">{plan.period}</span>
                 </div>
               </div>
 
-              <div className="space-y-4 mb-8 flex-1">
+              <div className="space-y-3 mb-8 flex-1">
                 {(plan.features || []).map((feature: string, j: number) => (
-                  <div key={j} className="flex items-center gap-3">
-                    <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center">
-                      <Check className="w-3 h-3 text-primary" />
+                  <div key={j} className="flex items-start gap-2">
+                    <div className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
+                      <Check className="w-2.5 h-2.5 text-primary" />
                     </div>
-                    <span className="text-sm text-muted-foreground font-body">{feature}</span>
+                    <span className="text-xs text-muted-foreground font-body">{feature}</span>
                   </div>
                 ))}
               </div>
 
               <Button 
                 onClick={handleClaimPlan}
-                className={`w-full h-12 rounded-xl font-headline uppercase tracking-widest text-xs transition-all duration-300 ${
+                className={`w-full h-10 rounded-xl font-headline uppercase tracking-widest text-[10px] transition-all duration-300 ${
                 plan.highlight 
                   ? 'bg-primary hover:bg-primary/90 text-white' 
                   : 'bg-white/5 hover:bg-white/10 text-white'
