@@ -1,15 +1,14 @@
-
 "use client"
 
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Gallery() {
-  const galleryIds = ["gallery-2", "gallery-3", "gallery-4", "gallery-5", "gallery-6"];
+  const galleryIds = ["gallery-2", "gallery-3", "gallery-4", "gallery-5", "gallery-6", "gallery-7"];
   const IMAGES = galleryIds.map(id => PlaceHolderImages.find(img => img.id === id)).filter(Boolean);
 
   return (
-    <section className="py-24 px-6 bg-black/40">
+    <section id="gallery" className="py-24 px-6 bg-black/40">
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <h2 className="font-headline text-4xl font-bold uppercase tracking-widest mb-2">CAFÉ <span className="text-primary">LIFE</span></h2>

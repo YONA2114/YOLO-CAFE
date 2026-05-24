@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -42,6 +41,12 @@
       "description": "Nexus YOLO Gaming Scene 6",
       "imageUrl": "https://cdn.corenexis.com/files/c/6796379720.jpg",
       "imageHint": "gaming lounge"
+    },
+    {
+      "id": "gallery-7",
+      "description": "Nexus YOLO Arena View",
+      "imageUrl": "https://lh3.googleusercontent.com/p/AF1QipPnu7UMY8YdOr12Eg226Rtiq-MjozuzECMqlLGx=s4000",
+      "imageHint": "gaming cafe"
     },
     {
       "id": "ps5-lounge",
