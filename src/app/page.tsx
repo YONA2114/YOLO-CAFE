@@ -3,6 +3,7 @@
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
+import { ReelGrid } from "@/components/ReelGrid"
 import { Gallery } from "@/components/Gallery"
 import { PricingGrid } from "@/components/PricingGrid"
 import { ContactMap } from "@/components/ContactMap"
@@ -21,6 +22,8 @@ export default function Home() {
       <Hero />
       
       <SpecViewer />
+
+      <ReelGrid />
 
       <Gallery />
       
