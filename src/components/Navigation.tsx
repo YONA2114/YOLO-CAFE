@@ -2,17 +2,14 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Menu, X, UserCircle } from "lucide-react"
+import { Menu, X, UserCircle, Zap } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const logo = PlaceHolderImages.find(img => img.id === "cafe-logo")
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,13 +41,8 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-primary/40 group-hover:neon-glow transition-all duration-300">
-            <Image 
-              src={logo?.imageUrl || ""} 
-              alt="YOLO Logo" 
-              fill 
-              className="object-cover"
-            />
+          <div className="p-1.5 rounded-lg bg-primary/20 text-primary group-hover:neon-glow transition-all duration-300">
+            <Zap className="w-6 h-6 fill-current" />
           </div>
           <span className="font-headline font-bold text-xl tracking-tighter neon-text uppercase">
             NEXUS <span className="text-secondary">YOLO</span>

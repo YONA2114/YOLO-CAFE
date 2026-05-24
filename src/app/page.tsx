@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Navigation } from "@/components/Navigation"
@@ -9,16 +10,13 @@ import { Gallery } from "@/components/Gallery"
 import { ContactMap } from "@/components/ContactMap"
 import { TournamentHub } from "@/components/TournamentHub"
 import { AdminDashboard } from "@/components/AdminDashboard"
-import { Users, Rocket, ExternalLink, Instagram } from "lucide-react"
+import { Users, Rocket, ExternalLink, Instagram, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useUser } from "@/firebase";
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
-  const logo = PlaceHolderImages.find(img => img.id === "cafe-logo");
   const { profile } = useUser();
 
   return (
@@ -46,13 +44,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-md overflow-hidden bg-primary/20">
-                <Image 
-                  src={logo?.imageUrl || "https://picsum.photos/seed/yolo-logo/400/400"} 
-                  alt="YOLO Logo" 
-                  fill 
-                  className="object-cover"
-                />
+              <div className="p-1.5 rounded-md bg-primary/20 text-primary">
+                <Zap className="w-6 h-6 fill-current" />
               </div>
               <span className="font-headline font-bold text-lg tracking-tighter uppercase">NEXUS <span className="text-secondary">YOLO</span></span>
             </div>
