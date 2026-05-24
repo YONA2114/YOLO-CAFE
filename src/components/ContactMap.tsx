@@ -1,9 +1,15 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { MapPin, Phone, MessageCircle, Instagram, Clock, Mail } from "lucide-react"
+import { MapPin, Phone, MessageCircle, Instagram, Clock, Mail, ExternalLink } from "lucide-react"
 
 export function ContactMap() {
+  const googleMapsUrl = "https://maps.app.goo.gl/DuGysx5C9LhVv76b9";
+
+  const handleGetDirections = () => {
+    window.open(googleMapsUrl, "_blank");
+  };
+
   return (
     <section id="contact" className="py-24 px-6 bg-background">
       <div className="max-w-7xl mx-auto">
@@ -24,9 +30,17 @@ export function ContactMap() {
               <div className="p-6 rounded-2xl glassmorphism border-primary/20 hover:border-primary transition-all duration-300">
                 <MapPin className="w-8 h-8 text-primary mb-4" />
                 <h4 className="font-headline font-bold uppercase tracking-widest text-sm mb-2">Location</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                   CHS, Plot no. 30-31, Seawoods West, Sector 44A, Seawoods, Navi Mumbai 400706
                 </p>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={handleGetDirections}
+                  className="w-full border-primary/20 hover:border-primary hover:bg-primary/10 text-[10px] uppercase font-bold tracking-widest"
+                >
+                  <ExternalLink className="w-3 h-3 mr-1" /> Get Directions
+                </Button>
               </div>
 
               <div className="p-6 rounded-2xl glassmorphism border-secondary/20 hover:border-secondary transition-all duration-300">
@@ -34,13 +48,17 @@ export function ContactMap() {
                 <h4 className="font-headline font-bold uppercase tracking-widest text-sm mb-2">Direct Link</h4>
                 <p className="text-muted-foreground text-sm">+91 81699 13338</p>
                 <div className="mt-4 flex gap-2">
-                  <Button size="sm" className="bg-secondary/20 hover:bg-secondary/30 text-secondary h-8 px-3 rounded-lg text-[10px] uppercase font-bold tracking-widest border border-secondary/30">
+                  <Button 
+                    size="sm" 
+                    className="bg-secondary/20 hover:bg-secondary/30 text-secondary h-8 px-3 rounded-lg text-[10px] uppercase font-bold tracking-widest border border-secondary/30"
+                    onClick={() => window.open("https://wa.me/918169913338", "_blank")}
+                  >
                     <MessageCircle className="w-3 h-3 mr-1" /> WhatsApp
                   </Button>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl glassmorphism border-white/10 hover:border-white/20 transition-all duration-300">
+              <div className="p-6 rounded-2xl glassmorphism border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer" onClick={() => window.open("https://instagram.com/yoloesportscafe", "_blank")}>
                 <Instagram className="w-8 h-8 text-white mb-4" />
                 <h4 className="font-headline font-bold uppercase tracking-widest text-sm mb-2">Social Feed</h4>
                 <p className="text-muted-foreground text-sm">@yoloesportscafe</p>
@@ -65,7 +83,15 @@ export function ContactMap() {
               referrerPolicy="no-referrer-when-downgrade"
             />
             <div className="absolute inset-0 pointer-events-none border-[12px] border-background" />
-            <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-20 transition-opacity pointer-events-none" />
+            <div 
+              className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-20 transition-opacity cursor-pointer flex items-center justify-center"
+              onClick={handleGetDirections}
+            >
+              <div className="bg-background/80 backdrop-blur-md px-6 py-3 rounded-full border border-primary/20 scale-90 group-hover:scale-100 transition-transform flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-primary" />
+                <span className="font-headline font-bold uppercase text-xs tracking-widest">Open in Maps</span>
+              </div>
+            </div>
           </div>
 
         </div>
