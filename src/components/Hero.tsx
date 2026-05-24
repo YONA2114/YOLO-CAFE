@@ -1,14 +1,38 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, Play, Zap } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
 import { useToast } from "@/hooks/use-toast"
 
+interface Particle {
+  width: string;
+  height: string;
+  left: string;
+  top: string;
+  delay: string;
+  duration: string;
+}
+
 export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg")
   const { toast } = useToast()
+  const [particles, setParticles] = useState<Particle[]>([])
+
+  useEffect(() => {
+    // Generate random particle styles only on the client to avoid hydration mismatch
+    const newParticles = [...Array(20)].map(() => ({
+      width: Math.random() * 300 + 50 + 'px',
+      height: Math.random() * 300 + 50 + 'px',
+      left: Math.random() * 100 + '%',
+      top: Math.random() * 100 + '%',
+      delay: Math.random() * 10 + 's',
+      duration: Math.random() * 10 + 10 + 's'
+    }))
+    setParticles(newParticles)
+  }, [])
 
   const handleBook = () => {
     toast({
@@ -42,17 +66,17 @@ export function Hero() {
 
       {/* Floating Particles/Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {particles.map((p, i) => (
           <div 
             key={i}
             className="absolute rounded-full bg-primary/20 blur-xl animate-float"
             style={{
-              width: Math.random() * 300 + 50 + 'px',
-              height: Math.random() * 300 + 50 + 'px',
-              left: Math.random() * 100 + '%',
-              top: Math.random() * 100 + '%',
-              animationDelay: Math.random() * 10 + 's',
-              animationDuration: Math.random() * 10 + 10 + 's'
+              width: p.width,
+              height: p.height,
+              left: p.left,
+              top: p.top,
+              animationDelay: p.delay,
+              animationDuration: p.duration
             }}
           />
         ))}
