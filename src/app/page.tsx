@@ -1,10 +1,8 @@
-
 'use client';
 
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { SpecViewer } from "@/components/SpecViewer"
-import { AIBattleScout } from "@/components/AIBattleScout"
 import { PricingGrid } from "@/components/PricingGrid"
 import { Gallery } from "@/components/Gallery"
 import { ContactMap } from "@/components/ContactMap"
@@ -29,8 +27,6 @@ export default function Home() {
 
       <SpecViewer />
       
-      <AIBattleScout />
-
       <TournamentHub />
 
       <PricingGrid />

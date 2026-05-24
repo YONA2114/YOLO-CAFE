@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -26,7 +25,6 @@ export function Navigation() {
 
   const navLinks = [
     { name: "Arena", href: "#arena" },
-    { name: "Scout AI", href: "#scout" },
     { name: "Tournaments", href: "#tournaments" },
     { name: "Pricing", href: "#pricing" },
     { name: "Location", href: "#contact" },
