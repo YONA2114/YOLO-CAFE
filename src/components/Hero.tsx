@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { ChevronDown, Play, Zap } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
-import { useToast } from "@/hooks/use-toast"
 
 interface Particle {
   width: string;
@@ -18,11 +17,9 @@ interface Particle {
 
 export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg")
-  const { toast } = useToast()
   const [particles, setParticles] = useState<Particle[]>([])
 
   useEffect(() => {
-    // Generate random particle styles only on the client to avoid hydration mismatch
     const newParticles = [...Array(20)].map(() => ({
       width: Math.random() * 300 + 50 + 'px',
       height: Math.random() * 300 + 50 + 'px',
@@ -35,10 +32,7 @@ export function Hero() {
   }, [])
 
   const handleBook = () => {
-    toast({
-      title: "Tactical Booking",
-      description: "Directing you to the Seawoods Arena reservation portal.",
-    })
+    window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
   }
 
   const handleExplore = () => {

@@ -8,6 +8,7 @@ import { ContactMap } from "@/components/ContactMap"
 import { TournamentHub } from "@/components/TournamentHub"
 import { Gamepad2, Users, Rocket, ExternalLink, Instagram } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export default function Home() {
   return (
@@ -57,9 +58,14 @@ export default function Home() {
 
       {/* Floating CTA */}
       <div className="fixed bottom-8 right-8 z-40 hidden md:block">
-        <Button className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce">
-          <Rocket className="w-6 h-6 text-white" />
-        </Button>
+        <Link 
+          href="https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets" 
+          target="_blank"
+        >
+          <Button className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce">
+            <Rocket className="w-6 h-6 text-white" />
+          </Button>
+        </Link>
       </div>
     </main>
   )

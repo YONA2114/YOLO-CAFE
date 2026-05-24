@@ -5,12 +5,10 @@ import { Button } from "@/components/ui/button"
 import { Gamepad2, Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
-import { useToast } from "@/hooks/use-toast"
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { toast } = useToast()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,10 +19,7 @@ export function Navigation() {
   }, [])
 
   const handleBook = () => {
-    toast({
-      title: "Booking Hub",
-      description: "Establishing neural link to reservation system...",
-    })
+    window.open("https://www.district.in/events/yolo-esports-cafe-navi-mumbai-2025-buy-tickets", "_blank")
     setMobileMenuOpen(false)
   }
 
