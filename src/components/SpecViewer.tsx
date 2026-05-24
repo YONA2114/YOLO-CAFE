@@ -1,7 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { Cpu, Monitor, Zap, Gamepad2, MousePointer2 } from "lucide-react"
+import { Monitor, Gamepad2 } from "lucide-react"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import Image from "next/image"
 
@@ -19,13 +19,6 @@ const RIGS = [
     icon: <Gamepad2 className="w-6 h-6" />,
     color: "accent",
     image: PlaceHolderImages.find(img => img.id === "ps5-lounge")?.imageUrl
-  },
-  {
-    title: "Racing Sim Zone",
-    specs: "Direct Drive Wheel | Fanatec Pedals | Bucket Seats",
-    icon: <Zap className="w-6 h-6" />,
-    color: "primary",
-    image: PlaceHolderImages.find(img => img.id === "racing-sim")?.imageUrl
   }
 ]
 
@@ -38,7 +31,7 @@ export function SpecViewer() {
           <p className="text-muted-foreground max-w-xl mx-auto">Engineered for absolute performance. Zero lag. High FPS. Pure adrenaline.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {RIGS.map((rig, i) => (
             <Card key={i} className="group relative overflow-hidden glassmorphism border-none h-[450px] transition-all duration-500 hover:-translate-y-2">
               <div className="absolute inset-0 z-0">
@@ -61,7 +54,6 @@ export function SpecViewer() {
                 <div className="h-1 w-0 group-hover:w-full transition-all duration-500 bg-primary" />
               </div>
               
-              {/* RGB Border effect */}
               <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/40 transition-all duration-500 rounded-[inherit]" />
             </Card>
           ))}

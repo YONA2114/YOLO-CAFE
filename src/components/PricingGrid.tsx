@@ -23,7 +23,7 @@ const PLANS = [
     name: "VIP Lounge",
     price: "₹250",
     period: "/ hour",
-    features: ["Private Gaming Booth", "PS5 & PC Dual Setup", "Premium Snacks Menu", "Racing Sim Access", "Personal AC Vent"],
+    features: ["Private Gaming Booth", "PS5 & PC Dual Setup", "Premium Snacks Menu", "Personal AC Vent"],
     highlight: false
   }
 ]
@@ -40,7 +40,6 @@ export function PricingGrid() {
 
   return (
     <section id="pricing" className="py-24 px-6 relative overflow-hidden">
-      {/* Background Gradient */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -translate-y-1/2" />
       
       <div className="max-w-7xl mx-auto">
