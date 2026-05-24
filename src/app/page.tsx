@@ -72,7 +72,7 @@ export default function Home() {
       </footer>
 
       {/* Floating WhatsApp CTA */}
-      <div className="fixed bottom-8 right-8 z-40 hidden md:block">
+      <div className="fixed bottom-8 right-8 z-40 block">
         <Button 
           onClick={handleWhatsAppGeneral}
           className="h-14 w-14 rounded-full bg-primary neon-glow shadow-2xl p-0 flex items-center justify-center animate-bounce"
