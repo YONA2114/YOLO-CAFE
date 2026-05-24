@@ -54,11 +54,8 @@ export function VideoPromo() {
                 </div>
               </div>
               {/* Label */}
-              <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/80 to-transparent">
-                <div className="flex items-center gap-1">
-                  <div className="w-1 h-1 rounded-full bg-red-500 animate-pulse" />
-                  <span className="text-[7px] font-headline font-bold uppercase tracking-widest text-white drop-shadow-md">Live</span>
-                </div>
+              <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/80 to-transparent text-center">
+                <span className="text-[7px] font-headline font-bold uppercase tracking-widest text-white drop-shadow-md">Visit Now</span>
               </div>
             </div>
           </DialogTrigger>
