@@ -5,18 +5,22 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Search, Trophy, Users, Loader2, Sparkles } from "lucide-react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Trophy, Users, Loader2, Sparkles } from "lucide-react"
 import { aiBattleScout, type AiBattleScoutOutput } from "@/ai/flows/ai-battle-scout"
 import { useToast } from "@/hooks/use-toast"
 
 export function AIBattleScout() {
   const [loading, setLoading] = useState(false)
   const [genres, setGenres] = useState("")
+  const [skillLevel, setSkillLevel] = useState<string>("Advanced")
   const [results, setResults] = useState<AiBattleScoutOutput | null>(null)
   const { toast } = useToast()
 
   const handleScout = async () => {
-    if (!genres) {
+    const filteredGenres = genres.split(",").map(g => g.trim()).filter(g => g.length > 0)
+    
+    if (filteredGenres.length === 0) {
       toast({
         variant: "destructive",
         title: "Input Required",
@@ -28,8 +32,8 @@ export function AIBattleScout() {
     setLoading(true)
     try {
       const data = await aiBattleScout({
-        gameGenres: genres.split(",").map(g => g.trim()),
-        skillLevel: "Advanced"
+        gameGenres: filteredGenres,
+        skillLevel: skillLevel as 'Beginner' | 'Intermediate' | 'Advanced' | 'Pro'
       })
       setResults(data)
       toast({
@@ -62,24 +66,40 @@ export function AIBattleScout() {
           <span className="text-xs font-headline tracking-[0.2em] uppercase font-bold text-secondary">Neural Interface</span>
         </div>
         
-        <h2 className="font-headline text-5xl font-bold mb-6">AI BATTLE <span className="text-secondary">SCOUT</span></h2>
+        <h2 className="font-headline text-5xl font-bold mb-6 uppercase">AI BATTLE <span className="text-secondary">SCOUT</span></h2>
         <p className="text-muted-foreground mb-12 text-lg">Our tactical engine analyzes your profile to find elite squads and high-stakes tournaments matching your skill level.</p>
 
-        <div className="flex flex-col md:flex-row gap-4 mb-16 p-2 rounded-2xl bg-white/5 border border-white/10 glassmorphism">
-          <Input 
-            placeholder="Enter preferred genres (e.g. FPS, MOBA, Battle Royale)" 
-            className="flex-1 bg-transparent border-none text-white h-14 font-body placeholder:text-white/20"
-            value={genres}
-            onChange={(e) => setGenres(e.target.value)}
-          />
-          <Button 
-            onClick={handleScout} 
-            disabled={loading}
-            className="h-14 px-8 bg-secondary hover:bg-secondary/80 text-background font-headline font-bold uppercase tracking-widest transition-all duration-300 rounded-xl"
-          >
-            {loading ? <Loader2 className="animate-spin" /> : "Initiate Scout"}
-          </Button>
-        </div>
+        <Card className="p-4 mb-16 glassmorphism border-white/10">
+          <div className="flex flex-col md:flex-row gap-4">
+            <Input 
+              placeholder="Enter genres (e.g. FPS, MOBA, Battle Royale)" 
+              className="flex-1 bg-black/20 border-white/10 text-white h-14 font-body placeholder:text-white/20"
+              value={genres}
+              onChange={(e) => setGenres(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleScout()}
+            />
+            <div className="w-full md:w-48">
+              <Select value={skillLevel} onValueChange={setSkillLevel}>
+                <SelectTrigger className="h-14 bg-black/20 border-white/10">
+                  <SelectValue placeholder="Skill Level" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Beginner">Beginner</SelectItem>
+                  <SelectItem value="Intermediate">Intermediate</SelectItem>
+                  <SelectItem value="Advanced">Advanced</SelectItem>
+                  <SelectItem value="Pro">Pro</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button 
+              onClick={handleScout} 
+              disabled={loading}
+              className="h-14 px-8 bg-secondary hover:bg-secondary/80 text-background font-headline font-bold uppercase tracking-widest transition-all duration-300 rounded-xl"
+            >
+              {loading ? <Loader2 className="animate-spin" /> : "Initiate Scout"}
+            </Button>
+          </div>
+        </Card>
 
         {results && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -100,10 +120,10 @@ export function AIBattleScout() {
                     <Button 
                       variant="ghost" 
                       size="sm" 
-                      className="text-xs text-secondary p-0 h-auto uppercase tracking-tighter"
+                      className="text-xs text-secondary p-0 h-auto uppercase tracking-tighter hover:bg-transparent"
                       onClick={() => handleRegister(squad.name)}
                     >
-                      Apply →
+                      Apply Now →
                     </Button>
                   </div>
                 </Card>
@@ -122,13 +142,16 @@ export function AIBattleScout() {
                     <Badge className="bg-primary text-white">{tourney.prizePool}</Badge>
                   </div>
                   <div className="text-sm text-muted-foreground mb-4">{tourney.game} • {tourney.date}</div>
-                  <Button 
-                    variant="link" 
-                    className="p-0 text-primary hover:text-primary/80 h-auto font-headline text-xs uppercase tracking-widest"
-                    onClick={() => handleRegister(tourney.name)}
-                  >
-                    Register Now →
-                  </Button>
+                  <div className="flex items-center justify-between">
+                    <div className="text-[10px] uppercase font-headline tracking-widest opacity-60">Min Level: {tourney.minSkillLevel}</div>
+                    <Button 
+                      variant="link" 
+                      className="p-0 text-primary hover:text-primary/80 h-auto font-headline text-xs uppercase tracking-widest"
+                      onClick={() => handleRegister(tourney.name)}
+                    >
+                      Register →
+                    </Button>
+                  </div>
                 </Card>
               ))}
             </div>

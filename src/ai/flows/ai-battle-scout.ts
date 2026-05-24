@@ -47,7 +47,10 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI Battle Scout for YOLO Esports Café, a premium gaming destination. Your task is to recommend suitable gaming squads and upcoming tournament brackets for a competitive gamer based on their preferred game genres and skill level.
 
 The gamer's profile is as follows:
-Preferred Game Genres: {{{gameGenres}}}
+Preferred Game Genres: 
+{{#each gameGenres}}
+- {{{this}}}
+{{/each}}
 Skill Level: {{{skillLevel}}}
 
 Please provide at least 2 recommendations for squads and at least 2 recommendations for tournaments. Ensure that the recommendations are relevant to the provided genres and skill level. When recommending tournaments, assume realistic prize pools and dates in the near future.`,
@@ -61,7 +64,10 @@ const aiBattleScoutFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('Neural engine failed to generate scouting results. Please try different genres.');
+    }
+    return output;
   }
 );
 
