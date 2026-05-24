@@ -1,3 +1,4 @@
+
 "use client"
 
 import { Button } from "@/components/ui/button"
@@ -23,11 +24,11 @@ export function ContactMap() {
           <div className="space-y-12">
             <div>
               <h2 className="font-headline text-5xl font-bold mb-6 tracking-tight uppercase">JOIN THE <span className="text-primary">BATTLE</span></h2>
-              <p className="text-muted-foreground text-lg mb-8">Ready to secure your slot? We're open 24/7 in the heart of Seawoods.</p>
+              <p className="text-muted-foreground text-lg mb-8">Ready to secure your slot? We're located in the heart of Seawoods.</p>
               
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-500 font-headline font-bold text-xs uppercase tracking-widest">
                 <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                Operational Status: Full Power (24/7)
+                Operational Status: Now Open
               </div>
             </div>
 
