@@ -114,7 +114,7 @@ export function Hero() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce">
+      <div className="absolute bottom-4 left-0 right-0 flex justify-center animate-bounce pointer-events-none">
         <div className="flex flex-col items-center gap-2 opacity-50">
           <span className="text-[10px] font-headline tracking-[0.3em] uppercase">Scroll</span>
           <ChevronDown className="w-5 h-5" />
