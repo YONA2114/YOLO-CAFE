@@ -9,7 +9,7 @@ export function VideoPromo() {
   const [isVisible, setIsVisible] = useState(false)
   const [isClosed, setIsClosed] = useState(false)
   
-  // High-energy arena video from Google Drive
+  // High-energy arena video from Google Drive (Direct Download Link)
   const videoUrl = "https://drive.google.com/uc?export=download&id=1wxZ5WuNGl_evyX8vLDhfFAjeMMxyqsHG"
 
   useEffect(() => {
