@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -10,6 +11,7 @@ export function VideoPromo() {
   const [isClosed, setIsClosed] = useState(false)
   
   // High-energy arena video from Google Drive (Direct Download Link)
+  // ID extracted from user provided preview link: 1wxZ5WuNGl_evyX8vLDhfFAjeMMxyqsHG
   const videoUrl = "https://drive.google.com/uc?export=download&id=1wxZ5WuNGl_evyX8vLDhfFAjeMMxyqsHG"
 
   useEffect(() => {
