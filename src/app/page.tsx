@@ -13,7 +13,7 @@ import Image from "next/image"
 
 export default function Home() {
   const instagramUrl = "https://www.instagram.com/yoloesportscafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==";
-  const logoUrl = "https://cdn.corenexis.com/files/c/7272683720.jpg";
+  const logoUrl = "https://plain-apac-prod-public.komododecks.com/202607/21/DD7EOMLLgnrPPcv1gAKZ/image.jpg";
   const phone = "918169913338";
 
   const handleWhatsAppGeneral = () => {

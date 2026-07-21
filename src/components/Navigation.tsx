@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const logoUrl = "https://cdn.corenexis.com/files/c/7272683720.jpg";
+  const logoUrl = "https://plain-apac-prod-public.komododecks.com/202607/21/DD7EOMLLgnrPPcv1gAKZ/image.jpg";
 
   useEffect(() => {
     const handleScroll = () => {
